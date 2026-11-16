@@ -1,4 +1,6 @@
-﻿#region 1. E-mail ünvanının yoxlanılması
+﻿Console.OutputEncoding = System.Text.Encoding.UTF8;
+
+#region 1. E-mail ünvanının yoxlanılması
 // İstifadəçidən e-mail ünvanı daxil etməsini istəyin. Ünvanın @ simvolunu ehtiva etdiyini və .com ilə bitdiyini yoxlayın.
 void CheckValidEmail()
 {
@@ -124,10 +126,17 @@ void ReplaceNegativeNumbersWithZero()
 
 #region 6. Mətnin palindrom olub-olmadığını yoxlayın
 // İstifadəçidən bir mətn daxil etməsini istəyin. Mətnin soldan sağa və sağdan sola eyni oxunub - oxunmadığını müəyyən edin. Böyük və kiçik hərfləri nəzərə almayın.
-
 void PolindromText()
 {
-    Console.WriteLine("");
+    Console.Write("Mətn daxil edin: ");
+    string text = Console.ReadLine();
+    text = text.ToLower();
+    char[] textArray = text.ToCharArray();
+    Array.Reverse(textArray);
+    string reversedText = new string(textArray);
+
+    if (text == reversedText) Console.WriteLine("Polindromdur"); 
+    else Console.WriteLine("Polindrom deyil");
 }
 
 //PolindromText();
@@ -137,10 +146,13 @@ void PolindromText()
 // İki tam ədəd massivi verilir. Massivlərin element sayını və elementlərin ardıcıllığını müqayisə edin.
 // Massiv 1: { 2, 4, 6, 8 }
 // Massiv 2: { 2, 4, 6, 8 }
-
 void CheckSameArrays()
 {
-    Console.WriteLine("");
+    int[] arr1 = { 2, 4, 6, 8 };
+    int[] arr2 = { 2, 4, 6, 8 };
+
+    if (arr1.SequenceEqual(arr2)) Console.WriteLine("Hər iki massiv bir-birinə bərabərdir.");
+    else Console.WriteLine("Massivlər bir-birindən fərqlidir.");
 }
 
 //CheckSameArrays();
@@ -149,13 +161,32 @@ void CheckSameArrays()
 #region 8. Massivdəki müsbət və mənfi ədədləri ayırın
 // Tam ədədlərdən ibarət massiv verilir. Müsbət ədədləri bir massivə, mənfi ədədləri başqa massivə yerləşdirin. Sıfır heç birinə daxil edilməməlidir.
 // Massiv: { -4, 8, -2, 15, 0, -7, 3 }
-
 void SplitPositiveAndNegativeNumbers()
 {
-    Console.WriteLine("");
+    int[] array = { -4, 8, -2, 15, 0, -7, 3 };
+    LinkedList<int> positiveNums = new LinkedList<int>();
+    LinkedList<int> negativeNums = new LinkedList<int>();
+
+    foreach (int num in array)
+    {
+        if (num > 0) positiveNums.AddLast(num);
+        else if (num < 0) negativeNums.AddLast(num);
+    }
+
+    Console.WriteLine("Müsbət ədədlər:");
+    foreach (int positive in positiveNums)
+    {
+        Console.Write($"{positive} ");
+    }
+
+    Console.WriteLine("\nMənfi ədədlər:");
+    foreach (int negative in negativeNums)
+    {
+        Console.Write($"{negative} ");
+    }
 }
 
-// SplitPositiveAndNegativeNumbers();
+ //SplitPositiveAndNegativeNumbers();
 #endregion
 
 #region 9. Massivdə bütün elementlərin şərtə uyğunluğunu yoxlayın
@@ -163,7 +194,16 @@ void SplitPositiveAndNegativeNumbers()
 // Massiv: { 3, 7, 12, 5, 9 }
 void CheckPositiveNumbersAndEvenExists()
 {
-    Console.WriteLine("");
+    int[] array = { 3, 7, 12, 5, 9 };
+
+    bool positive = Array.Exists(array, x => x <= 0);
+    bool even = Array.Exists(array, x => x % 2 == 0);
+
+    if (!positive) Console.WriteLine("Array-in bütün elementləri müsbətdir.");
+    else Console.WriteLine("Array-in bütün elementləri müsbət deyil.");
+
+    if (even) Console.WriteLine("Array-in daxilində cüt ədəd var.");
+    else Console.WriteLine("Array-in daxilindəki ədədlər təkdir.");
 }
 
 //CheckPositiveNumbersAndEvenExists();
